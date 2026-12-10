@@ -88,3 +88,13 @@ Catatan teknis: image `wordpress` resmi tidak memuat WP-CLI; gunakan image `word
 - **Captcha aktif secara default** saat login pertama.
 - **KVM helper**: `agent/utils/vm/helper/prepare.sh` mengunduh `1panel-kvm-{amd64,arm64}` dari CDN upstream (di-ignore git). Build agent gagal tanpa berkas ini. Kandidat penggantian di M1.
 - **Aset frontend** di-embed ke `core/cmd/server/web/assets` (hasil `npm run build:pro`, di-ignore git) — build core tanpa build frontend akan gagal `pattern all:assets`.
+
+## 8. Catatan installer (M1, teruji di Ubuntu 24.04.4 + server aaPanel aktif)
+
+- `install.sh` membuat: `/opt/nyala/{db,conf,log,geo,tmp,backup,apps,scripts,uploads/theme}`, `/usr/local/bin/nyala-{core,agent}`, `/usr/local/bin/nyalactl` (mode 600), unit `nyala-core.service` + `nyala-agent.service` (agent lebih dulu, core Requires agent).
+- **Entrance TANPA garis miring di depan**: router mendaftarkan `"/"+entrance`; nilai ber-prefix `/` menghasilkan route `//xxx` dan error "Security entrance information error" saat login.
+- **`set -o pipefail` + `head -c` = SIGPIPE**: generator password memakai `tr </dev/urandom | head -c N` mematikan installer diam-diam. Pakai `openssl rand -base64 | tr -dc | cut -c1-N`.
+- **Panel membuka port-nya sendiri di ufw** (rule berlabel `nyala-rule:<uuid>`) saat start. Setelah install, bind dikunci ke localhost dengan mengubah setting `BindAddress` (`127.0.0.1`) di `/opt/nyala/db/core.db` lalu restart core. Akses lewat SSH tunnel `ssh -N -L 8888:127.0.0.1:8888 root@server`.
+- Lokasi DB: `/opt/nyala/db/*.db` (bukan `/opt/nyala/nyala/db`) dengan `BASE_DIR=/opt`.
+- Konsumsi setelah install: core ~31 MB, agent ~59 MB RSS; `/opt/nyala` ~5 MB.
+- Koeksistensi aaPanel: tidak menyentuh nginx/vhost/80-443. Jangan buat website di NyalaPanel untuk domain yang sudah dilayani aaPanel.
