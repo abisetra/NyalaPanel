@@ -98,3 +98,16 @@ Catatan teknis: image `wordpress` resmi tidak memuat WP-CLI; gunakan image `word
 - Lokasi DB: `/opt/nyala/db/*.db` (bukan `/opt/nyala/nyala/db`) dengan `BASE_DIR=/opt`.
 - Konsumsi setelah install: core ~31 MB, agent ~59 MB RSS; `/opt/nyala` ~5 MB.
 - Koeksistensi aaPanel: tidak menyentuh nginx/vhost/80-443. Jangan buat website di NyalaPanel untuk domain yang sudah dilayani aaPanel.
+
+## 9. Aturan "jangan di-rebrand": nama artefak eksternal
+
+Rename massal `1panel` → `nyala` TIDAK boleh menyentuh nama berkas/direktori yang merupakan **kontrak dengan server upstream**. Kasus nyata yang sempat merusak App Store (task `Failed: open /opt/nyala/resource/nyala.json: no such file or directory`):
+
+| Harus tetap | Alasan |
+|---|---|
+| `apps.1panel.pro/<mode>/1panel.json.zip` | Nama paket di CDN upstream |
+| `1panel.json.version.txt` | Berkas versi paket |
+| `baseRemoteUrl .../<mode>/1panel` | Direktori aset app di CDN |
+| `1panel.json` (di `resource/`) | Nama berkas di dalam zip paket |
+
+Cek cepat setelah rebrand: `grep -rn "nyala\.json\|nyala\.zip\|nyala\.tar" --include=*.go .` harus kosong. Sinkron app sukses ditandai: `tags` dan `apps` di `/opt/nyala/db/agent.db` terisi (212 app / 17 tag saat uji) dan task `SyncAppStore` berstatus `Success`.
