@@ -61,3 +61,28 @@ Layanan: nginx, php-fpm-84, mysqld, nyala-core, nyala-agent, certbot.timer — s
 2. `rm /etc/systemd/system/nginx.service.d/nyala.conf && systemctl daemon-reload && systemctl restart nginx`
 3. `systemctl unmask btpanel BT-FirewallServices && systemctl start btpanel`
 4. Kembalikan cron dari `/root/backup-cron-aapanel/`.
+
+## Cutover ke OpenResty NyalaPanel (80/443) — dieksekusi
+
+**Aplikasi**: `openresty` v1.31.8.1-2-1-noble (appDetailId 30), network mode **host**, container `1Panel-openresty-AD9V`, conf host di `/opt/nyala/www/conf.d`, SSL di `…/openresty/conf/ssl`.
+
+**Tambahan mount** (`docker-compose.override.yml` di `/opt/nyala/apps/openresty/openresty/`):
+`/www/wwwroot`, `/www/server`, `/www/wwwlogs`, `/tmp` (socket PHP), `/var/www/certbot`, `/etc/nginx` (ro), `/etc/letsencrypt` (ro).
+
+**Langkah**: vhost host disalin ke `conf.d` OpenResty (port 8081/8443 dulu) → semua domain diuji lewat Host header → nginx host dihentikan → baris `listen` dipindah ke 80/443 → container restart → verifikasi publik.
+
+**Hasil**: 8 domain merespons dari internet (privatesetra 200, www 200, dev 200, staging 200, omni 307, waha 401, setra.ai.id 200, workspace 200); OpenResty ~21 MB RAM; nginx host `inactive` + disabled; panel NyalaPanel tetap sehat.
+
+**Renewal**: `certbot.timer` + deploy hook `/etc/letsencrypt/renewal-hooks/deploy/10-nyala-reload.sh` (reload OpenResty). Uji `certbot renew --dry-run` untuk dev.privatesetra.net: sukses.
+
+### Jebakan yang ditemui saat cutover
+1. **Include relatif** di vhost (`include enable-php-84.conf;`) harus jadi absolut (`/etc/nginx/...`) karena container punya prefix sendiri; `/etc/nginx` + sub_dir/extension/well-known harus di-mount.
+2. **Menulis ulang port dengan regex `(80|443)` tanpa batas digit** menghasilkan `808181` — gunakan pola angka penuh `(\d+)` dan peta 80→X, 443→Y.
+3. **`/var/www/certbot` wajib di-mount**; tanpa itu penerbitan ulang sertifikat gagal (webroot tidak terlihat dari container).
+4. **fastcgi socket** `/tmp/php-cgi-84.sock` jalan setelah `/tmp` di-mount; PHP-FPM host tetap dipakai (belum dipindah ke runtime NyalaPanel).
+5. Kalau tag OpenResty di-upgrade dari panel, override mount & conf hasil konversi harus disinkronkan ulang (`scripts/openresty-sync-vhosts.sh`).
+
+### Sisa
+- `project28.tech` (wildcard self-signed) dan `9router` (tanpa TLS) belum pakai sertifikat LE.
+- Situs masih dikelola sebagai file conf di `conf.d`, **belum terdaftar sebagai website di DB panel** (UI belum menampilkannya); mendaftarkan lewat UI/API = langkah berikutnya.
+- `workspace.nyalanesia.id` sertifikat lama (Cloudflare) — perlu DNS-01.
