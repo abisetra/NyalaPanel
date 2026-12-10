@@ -86,3 +86,17 @@ Layanan: nginx, php-fpm-84, mysqld, nyala-core, nyala-agent, certbot.timer — s
 - `project28.tech` (wildcard self-signed) dan `9router` (tanpa TLS) belum pakai sertifikat LE.
 - Situs masih dikelola sebagai file conf di `conf.d`, **belum terdaftar sebagai website di DB panel** (UI belum menampilkannya); mendaftarkan lewat UI/API = langkah berikutnya.
 - `workspace.nyalanesia.id` sertifikat lama (Cloudflare) — perlu DNS-01.
+
+## Uninstall NyalaPanel (server dikosongkan untuk source baru)
+
+Tujuan: panel hilang total, **8 situs tetap dilayani**. Urutannya penting — OpenResty dilepas dulu, baru panel dihapus.
+
+1. **OpenResty dijadikan stack mandiri**: `/srv/nyala-openresty` (`docker-compose.yml`, `conf/`, `conf.d/`, `1pwaf/`, `log/`, `root/`) dengan nama container `nyala-openresty`, image `1panel/openresty:1.31.8.1-2-1-noble`, network host, `restart: always`. Mount: `/www/wwwroot`, `/www/server`, `/www/wwwlogs`, `/tmp`, `/var/www/certbot`, `/etc/nginx` (ro), `/etc/letsencrypt` (ro), `/etc/localtime`.
+   - Swap: stop container lama → `docker compose -p nyala-openresty up -d` (downtime ±3 detik), semua domain diuji langsung 200.
+2. **Panel dihapus**: `nyala-core`/`nyala-agent` disable + unit dihapus, binary & `/usr/local/bin/nyalactl` dihapus, `/opt/nyala` (247 MB) dihapus, container `1Panel-openresty-AD9V` dihapus, aturan ufw `8888` dihapus.
+3. **Sisa aaPanel dibersihkan**: `/www/server/panel.removed-*` (1,2 GB), drop-in systemd nginx, `nginx` di-mask.
+4. **Hook certbot diperbarui** ke container baru: `/etc/letsencrypt/renewal-hooks/deploy/10-nyala-reload.sh` → `docker exec nyala-openresty nginx -s reload` (diuji, reload ok).
+
+**Hasil verifikasi publik**: privatesetra 200, www 200, dev 200, staging 200, omni 307, waha 401, setra.ai.id 200, workspace 200. Port 8888 tertutup, 0 unit panel, 0 proses panel, container `nyala-openresty` (restart always, docker enabled). Layanan tetap: php-fpm-84, mysqld, certbot.timer; nginx `inactive`+masked.
+
+**Yang masih tersisa di server** (bukan milik panel): `/www/server` 713 MB (nginx binary, PHP 8.4, MariaDB), `/www/wwwroot` (isi situs), `/srv/nyala-openresty` 50 MB, `/root/backup-aapanel-*` (arsip konfigurasi+DB), dump DB di `/root/.my.cnf` (kredensial MySQL root, mode 600).
