@@ -22,7 +22,7 @@ const (
 	nftForwardFamily = "ip"
 	nftForwardTable  = "nft_1panel_forward"
 	nftForwardFile   = "1panel_forward.nft"
-	nftForwardMarker = "1panel-forward:"
+	nftForwardMarker = "nyala-forward:"
 )
 
 type Nftables struct {

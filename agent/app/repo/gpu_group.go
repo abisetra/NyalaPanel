@@ -23,6 +23,6 @@ func (r *GPUGroupRepo) Delete(id uint) error {
 
 func (r *GPUGroupRepo) Deployments() ([]model.AppInstall, error) {
 	installs := []model.AppInstall{}
-	err := global.DB.Select("id", "name", "docker_compose").Where("docker_compose LIKE ?", "%x-1panel-gpu-group%").Find(&installs).Error
+	err := global.DB.Select("id", "name", "docker_compose").Where("docker_compose LIKE ?", "%x-nyala-gpu-group%").Find(&installs).Error
 	return installs, err
 }

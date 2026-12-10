@@ -13,7 +13,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const modelGPUGroupKey = "x-1panel-gpu-group"
+const modelGPUGroupKey = "x-nyala-gpu-group"
 
 var gpuGroupMu sync.Mutex
 

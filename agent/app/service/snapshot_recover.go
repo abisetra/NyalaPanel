@@ -25,12 +25,12 @@ import (
 
 var (
 	svcBasePath, _     = controller.GetServicePath("")
-	svcCoreName, _     = controller.LoadServiceName("1panel-core")
-	selCoreName, _     = controller.SelectInitScript("1panel-core")
-	scriptCoreName, _  = controller.GetScriptName("1panel-core")
-	svcAgentName, _    = controller.LoadServiceName("1panel-agent")
-	selAgentName, _    = controller.SelectInitScript("1panel-agent")
-	scriptAgentName, _ = controller.GetScriptName("1panel-agent")
+	svcCoreName, _     = controller.LoadServiceName("nyala-core")
+	selCoreName, _     = controller.SelectInitScript("nyala-core")
+	scriptCoreName, _  = controller.GetScriptName("nyala-core")
+	svcAgentName, _    = controller.LoadServiceName("nyala-agent")
+	selAgentName, _    = controller.SelectInitScript("nyala-agent")
+	scriptAgentName, _ = controller.GetScriptName("nyala-agent")
 )
 
 type snapRecoverHelper struct {
@@ -196,7 +196,7 @@ func (u *SnapshotService) SnapshotRecover(req dto.SnapshotRecover) error {
 				func(t *task.Task) error {
 					itemHelper.Task.Log("---------------------- 10 / 11 ----------------------")
 					itemHelper.Task.LogStart(i18n.GetWithName("RecoverPanelData", snap.Name))
-					err := itemHelper.FileOp.TarGzExtractPro(path.Join(rootDir, snap.Name, "/1panel_data.tar.gz"), path.Join(snapJson.BaseDir, "1panel"), "")
+					err := itemHelper.FileOp.TarGzExtractPro(path.Join(rootDir, snap.Name, "/1panel_data.tar.gz"), path.Join(snapJson.BaseDir, "nyala"), "")
 					itemHelper.Task.LogWithStatus(i18n.GetMsgByKey("Decompress"), err)
 					if err != nil {
 						return err
@@ -219,7 +219,7 @@ func (u *SnapshotService) SnapshotRecover(req dto.SnapshotRecover) error {
 			taskItem.AddSubTaskWithAliasAndOps(
 				"RecoverCompose",
 				func(t *task.Task) error {
-					return restartCompose(path.Join(snapJson.BaseDir, "1panel/docker/compose"), &itemHelper)
+					return restartCompose(path.Join(snapJson.BaseDir, "nyala/docker/compose"), &itemHelper)
 				},
 				nil, 0, 90*time.Minute,
 			)
@@ -323,29 +323,29 @@ func backupBeforeRecover(name string, itemHelper *snapRecoverHelper) error {
 	}
 
 	if global.IsMaster {
-		err = itemHelper.FileOp.CopyFile("/usr/local/bin/1pctl", baseDir)
-		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1pctl"), err)
+		err = itemHelper.FileOp.CopyFile("/usr/local/bin/nyalactl", baseDir)
+		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyalactl"), err)
 		if err != nil {
 			return err
 		}
-		err = itemHelper.FileOp.CopyFile("/usr/local/bin/1panel-core", baseDir)
-		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1panel-core"), err)
+		err = itemHelper.FileOp.CopyFile("/usr/local/bin/nyala-core", baseDir)
+		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyala-core"), err)
 		if err != nil {
 			return err
 		}
-		svcCorePath, _ := controller.GetServicePath("1panel-core")
+		svcCorePath, _ := controller.GetServicePath("nyala-core")
 		err = itemHelper.FileOp.CopyFile(svcCorePath, baseDir)
 		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", svcCorePath), err)
 		if err != nil {
 			return err
 		}
 	}
-	err = itemHelper.FileOp.CopyFile("/usr/local/bin/1panel-agent", baseDir)
-	itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1panel-agent"), err)
+	err = itemHelper.FileOp.CopyFile("/usr/local/bin/nyala-agent", baseDir)
+	itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyala-agent"), err)
 	if err != nil {
 		return err
 	}
-	svcAgentPath, _ := controller.GetServicePath("1panel-agent")
+	svcAgentPath, _ := controller.GetServicePath("nyala-agent")
 	err = itemHelper.FileOp.CopyFile(svcAgentPath, baseDir)
 	itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", svcAgentPath), err)
 	if err != nil {
@@ -413,17 +413,17 @@ func recoverBaseData(src string, itemHelper *snapRecoverHelper) error {
 	itemHelper.Task.Log("---------------------- 6 / 11 ----------------------")
 	itemHelper.Task.LogStart(i18n.GetMsgByKey("SnapBaseInfo"))
 	if global.IsMaster {
-		err := itemHelper.FileOp.CopyFile(path.Join(src, "1pctl"), "/usr/local/bin")
-		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1pctl"), err)
+		err := itemHelper.FileOp.CopyFile(path.Join(src, "nyalactl"), "/usr/local/bin")
+		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyalactl"), err)
 		if err != nil {
 			return err
 		}
-		err = itemHelper.FileOp.CopyFile(path.Join(src, "1panel-core"), "/usr/local/bin")
-		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1panel-core"), err)
+		err = itemHelper.FileOp.CopyFile(path.Join(src, "nyala-core"), "/usr/local/bin")
+		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyala-core"), err)
 		if err != nil {
 			return err
 		}
-		svcCoreName, _ := controller.LoadServiceName("1panel-core")
+		svcCoreName, _ := controller.LoadServiceName("nyala-core")
 		err = itemHelper.FileOp.CopyFile(path.Join(src, svcCoreName), svcBasePath)
 		itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", path.Join(svcBasePath, svcCoreName)), err)
 		if err != nil {
@@ -434,12 +434,12 @@ func recoverBaseData(src string, itemHelper *snapRecoverHelper) error {
 			}
 		}
 	}
-	err := itemHelper.FileOp.CopyFile(path.Join(src, "1panel-agent"), "/usr/local/bin")
-	itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1panel-agent"), err)
+	err := itemHelper.FileOp.CopyFile(path.Join(src, "nyala-agent"), "/usr/local/bin")
+	itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyala-agent"), err)
 	if err != nil {
 		return err
 	}
-	svcAgentName, _ := controller.LoadServiceName("1panel-agent")
+	svcAgentName, _ := controller.LoadServiceName("nyala-agent")
 	err = itemHelper.FileOp.CopyFile(path.Join(src, svcAgentName), svcBasePath)
 	itemHelper.Task.LogWithStatus(i18n.GetWithName("SnapCopy", path.Join(svcBasePath, svcAgentName)), err)
 	if err != nil {

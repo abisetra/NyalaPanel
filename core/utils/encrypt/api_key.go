@@ -34,7 +34,7 @@ func apiKeyAEAD(key string) (cipher.AEAD, error) {
 	if key == "" {
 		return nil, errors.New("API key encryption key unavailable")
 	}
-	derived := sha256.Sum256([]byte("1panel:api-key:v1:" + key))
+	derived := sha256.Sum256([]byte("nyala:api-key:v1:" + key))
 	block, err := aes.NewCipher(derived[:])
 	if err != nil {
 		return nil, err

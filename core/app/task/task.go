@@ -99,7 +99,7 @@ func NewTask(name, operate, taskScope, taskID string, resourceID uint) (*Task, e
 	if taskID == "" {
 		taskID = uuid.New().String()
 	}
-	logItem := path.Join(global.CONF.Base.InstallDir, "1panel/log/task")
+	logItem := path.Join(global.CONF.Base.InstallDir, "nyala/log/task")
 	logDir := path.Join(logItem, taskScope)
 	if _, err := os.Stat(logDir); os.IsNotExist(err) {
 		if err = os.MkdirAll(logDir, constant.DirPerm); err != nil {

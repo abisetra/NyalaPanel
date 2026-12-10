@@ -71,10 +71,10 @@ func (u *DashboardService) Restart(operation string) error {
 			}()
 			return nil
 		}
-	case "1panel-agent":
+	case "nyala-agent":
 		controller.RestartPanel(false, true, false)
 		return nil
-	case "1panel":
+	case "nyala":
 		controller.RestartPanel(true, true, false)
 		return nil
 	default:

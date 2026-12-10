@@ -18,13 +18,13 @@ func Init() {
 
 func initLang() {
 	fileOp := files.NewFileOp()
-	geoPath := path.Join(global.CONF.Base.InstallDir, "1panel/geo/GeoIP.mmdb")
+	geoPath := path.Join(global.CONF.Base.InstallDir, "nyala/geo/GeoIP.mmdb")
 	isLangExist := fileOp.Stat("/usr/local/bin/lang/zh.sh")
 	isGeoExist := fileOp.Stat(geoPath)
 	if isLangExist && isGeoExist {
 		return
 	}
-	upgradePath := path.Join(global.CONF.Base.InstallDir, "1panel/tmp/upgrade")
+	upgradePath := path.Join(global.CONF.Base.InstallDir, "nyala/tmp/upgrade")
 	tmpPath, err := loadRestorePath(upgradePath)
 	upgradeDir := path.Join(upgradePath, tmpPath, "downloads")
 	if err != nil || len(tmpPath) == 0 || !fileOp.Stat(upgradeDir) {
@@ -42,7 +42,7 @@ func initLang() {
 		tmpPath = "no such file"
 	} else {
 		for _, item := range files {
-			if item.IsDir() && strings.HasPrefix(item.Name(), "1panel-") {
+			if item.IsDir() && strings.HasPrefix(item.Name(), "nyala-") {
 				tmpPath = path.Join(upgradePath, tmpPath, "downloads", item.Name())
 				break
 			}

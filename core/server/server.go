@@ -181,8 +181,8 @@ func Start() {
 }
 
 func loadCert() *tls.Certificate {
-	certPath := path.Join(global.CONF.Base.InstallDir, "1panel/secret/server.crt")
-	keyPath := path.Join(global.CONF.Base.InstallDir, "1panel/secret/server.key")
+	certPath := path.Join(global.CONF.Base.InstallDir, "nyala/secret/server.crt")
+	keyPath := path.Join(global.CONF.Base.InstallDir, "nyala/secret/server.key")
 	certificate, err := os.ReadFile(certPath)
 	if err != nil {
 		panic(err)

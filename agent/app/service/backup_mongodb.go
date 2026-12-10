@@ -252,7 +252,7 @@ func doMongodbRestore(database, dbType, dbName, sourceFile string, taskItem *tas
 		return fmt.Errorf("mongodb container not found for database %s", database)
 	}
 
-	containerFile := path.Join("/tmp", fmt.Sprintf("1panel-mongodb-restore-%s.gz", common.RandStrAndNum(8)))
+	containerFile := path.Join("/tmp", fmt.Sprintf("nyala-mongodb-restore-%s.gz", common.RandStrAndNum(8)))
 	defer func() {
 		_ = cmd.NewCommandMgr().Run("docker", "exec", appInfo.ContainerName, "rm", "-f", containerFile)
 	}()

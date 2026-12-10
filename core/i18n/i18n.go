@@ -158,11 +158,11 @@ func UseI18nForCmd(lang string) {
 		initBundle()
 	}
 	if lang == "" {
-		langFrom1pctl := getLanguageFrom1pctl()
-		if langFrom1pctl == "" {
+		langFromCtl := getLanguageFromCtl()
+		if langFromCtl == "" {
 			lang = defaultLang
 		} else {
-			lang = langFrom1pctl
+			lang = langFromCtl
 		}
 	}
 	global.I18nForCmd = i18n.NewLocalizer(bundle, lang)
@@ -211,13 +211,16 @@ func getLanguageFromDBInternal() string {
 	}
 	return lang
 }
-func getLanguageFrom1pctl() string {
-	info, err := ctl_conf.LoadFromFile("/usr/local/bin/1pctl", "LANGUAGE")
+// getLanguageFromCtl membaca LANGUAGE dari script CLI panel.
+// NyalaPanel: berkas tidak ada / kosong BUKAN alasan panic (dulu panic),
+// cukup fallback ke defaultLang agar binary bisa dijalankan sebelum installer.
+func getLanguageFromCtl() string {
+	info, err := ctl_conf.LoadFromFile("/usr/local/bin/nyalactl", "LANGUAGE")
 	if err != nil {
-		panic(err)
+		return ""
 	}
 	if len(info) == 0 || info == `""` {
-		panic("error `LANGUAGE` find in /usr/local/bin/1pctl")
+		return ""
 	}
 	return info
 }

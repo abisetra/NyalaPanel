@@ -11,11 +11,11 @@ ASSERT_PATH= $(BASE_PATH)/core/cmd/server/web/assets
 
 CORE_PATH=$(BASE_PATH)/core
 CORE_MAIN=$(CORE_PATH)/cmd/server/main.go
-CORE_NAME=1panel-core
+CORE_NAME=nyala-core
 
 AGENT_PATH=$(BASE_PATH)/agent
 AGENT_MAIN=$(AGENT_PATH)/cmd/server/main.go
-AGENT_NAME=1panel-agent
+AGENT_NAME=nyala-agent
 
 
 clean_assets:

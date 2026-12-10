@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="33" viewBox="0 0 132 33" fill="currentColor" role="img" aria-label="NyalaPanel">
+    <path d="M10.2 25.6c-2.9-2.4-4.4-5.2-4.4-8.2 0-5.4 5.1-9.9 5.1-9.9s.4 4 .2 5.9c.5-4 2.7-7.4 5.8-9.7-.5 3.9.9 6.5 3.1 9.2 1.8 2.2 2.9 4.4 2.9 7.1 0 3.1-1.8 5.7-4.9 7.6l-7.8-2z" opacity="0.95"/>
+    <text x="25" y="23" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.2">Nyala</text>
+    <text x="74" y="23" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="400" letter-spacing="-0.2" opacity="0.85">Panel</text>
+</svg>

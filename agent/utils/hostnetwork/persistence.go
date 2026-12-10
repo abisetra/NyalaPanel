@@ -267,7 +267,7 @@ func readNetworkFile(path string) (persistentFile, error) {
 }
 
 func writeNetworkFile(path string, data []byte, mode os.FileMode) error {
-	file, err := os.CreateTemp(filepath.Dir(path), ".1panel-network-*")
+	file, err := os.CreateTemp(filepath.Dir(path), ".nyala-network-*")
 	if err != nil {
 		return err
 	}

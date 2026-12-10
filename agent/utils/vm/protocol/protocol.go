@@ -7,7 +7,7 @@ const (
 	API          = "1.5.0"
 	MinVersion   = "1.5.0"
 	DefaultURI   = "qemu:///system"
-	HelperBinary = "1panel-kvm"
+	HelperBinary = "nyala-kvm"
 )
 
 const (

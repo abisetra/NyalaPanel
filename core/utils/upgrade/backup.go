@@ -15,7 +15,7 @@ func DropBackupCopies(installDir, backupCopies string) error {
 	if copies == 0 {
 		return nil
 	}
-	backupDir := path.Join(installDir, "1panel/tmp/upgrade")
+	backupDir := path.Join(installDir, "nyala/tmp/upgrade")
 	upgradeDir, err := os.ReadDir(backupDir)
 	if err != nil {
 		return err

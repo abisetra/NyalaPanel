@@ -26,7 +26,7 @@ func ensureCurrentWebsiteDirectory(directory string) error {
 		}
 		current := setting.Value
 		if current == "" {
-			current = path.Join(global.Dir.BaseDir, "1panel", "www")
+			current = path.Join(global.Dir.BaseDir, "nyala", "www")
 		}
 		if directory != current {
 			return changed

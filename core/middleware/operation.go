@@ -347,13 +347,13 @@ func newDB(pathItem string) (*gorm.DB, error) {
 	dbFile := ""
 	switch {
 	case strings.HasPrefix(pathItem, "/core/xpack") || strings.HasPrefix(pathItem, "/xpack"):
-		dbFile = path.Join(global.CONF.Base.InstallDir, "1panel/db/xpack.db")
+		dbFile = path.Join(global.CONF.Base.InstallDir, "nyala/db/xpack.db")
 	case strings.HasPrefix(pathItem, "/core/enterprise") || strings.HasPrefix(pathItem, "/enterprise"):
-		dbFile = path.Join(global.CONF.Base.InstallDir, "1panel/db/enterprise.db")
+		dbFile = path.Join(global.CONF.Base.InstallDir, "nyala/db/enterprise.db")
 	case strings.HasPrefix(pathItem, "/core"):
-		dbFile = path.Join(global.CONF.Base.InstallDir, "1panel/db/core.db")
+		dbFile = path.Join(global.CONF.Base.InstallDir, "nyala/db/core.db")
 	default:
-		dbFile = path.Join(global.CONF.Base.InstallDir, "1panel/db/agent.db")
+		dbFile = path.Join(global.CONF.Base.InstallDir, "nyala/db/agent.db")
 	}
 
 	db, _ := gorm.Open(sqlite.Open(dbFile), &gorm.Config{

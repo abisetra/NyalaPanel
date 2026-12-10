@@ -120,7 +120,7 @@ func TestDownloadAppRefreshesAllOfficialCachedPackages(t *testing.T) {
 	app := model.App{Key: "mysql", Name: "MySQL", Type: "website", Resource: constant.AppResourceRemote}
 	versionDir := filepath.Join(app.GetAppResourcePath(), "8")
 	dataPath := filepath.Join(versionDir, "data.yml")
-	stampPath := filepath.Join(versionDir, ".1panel-appstore-version")
+	stampPath := filepath.Join(versionDir, ".nyala-appstore-version")
 	appCacheTestWrite(t, dataPath, "stale")
 	archives := map[string][]byte{
 		"42": appCacheTestArchive(t, "mysql/8/data.yml", "fresh-42"),
@@ -187,7 +187,7 @@ func TestDownloadAppFailureKeepsCacheVersionAndUpdateFlag(t *testing.T) {
 		t.Run(failure, func(t *testing.T) {
 			db := appCacheTestDB(t)
 			app := model.App{Key: "mysql", Resource: constant.AppResourceRemote}
-			stampPath := filepath.Join(app.GetAppResourcePath(), "8", ".1panel-appstore-version")
+			stampPath := filepath.Join(app.GetAppResourcePath(), "8", ".nyala-appstore-version")
 			appCacheTestWrite(t, stampPath, "41")
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				if failure == "download" {

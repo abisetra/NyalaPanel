@@ -931,7 +931,7 @@ func lockChunkUpload(uploadID string) func() {
 }
 
 func resumableUploadPartPath(dstDir, uploadID string) string {
-	return filepath.Join(dstDir, fmt.Sprintf(".1panel-upload-%s.part", uploadID))
+	return filepath.Join(dstDir, fmt.Sprintf(".nyala-upload-%s.part", uploadID))
 }
 
 func finalizeUploadedFile(tmpFile, dstFile string, overwrite bool) error {

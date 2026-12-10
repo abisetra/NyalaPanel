@@ -189,11 +189,11 @@ func IsValid1PanelTokenWithVersion(panelToken string, panelTimestamp string, api
 }
 
 func isValidMD5Token(panelToken string, panelTimestamp string, apiKey string) bool {
-	return panelToken == GenerateMD5("1panel"+apiKey+panelTimestamp)
+	return panelToken == GenerateMD5("nyala"+apiKey+panelTimestamp)
 }
 
 func isValidHMACSHA256Token(panelToken string, panelTimestamp string, apiKey string) bool {
-	return panelToken == GenerateHMACSHA256(apiKey, "1panel:"+panelTimestamp)
+	return panelToken == GenerateHMACSHA256(apiKey, "nyala:"+panelTimestamp)
 }
 
 func IsIPInWhiteList(clientIP string, ipWhiteString string) bool {

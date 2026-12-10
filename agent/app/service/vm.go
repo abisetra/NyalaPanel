@@ -279,7 +279,7 @@ func (v *VMService) SyncResourcesOnStartup() error {
 		return err
 	}
 	if !env.HelperExist {
-		global.LOG.Info("skip VM resource sync on startup: 1panel-kvm not found")
+		global.LOG.Info("skip VM resource sync on startup: nyala-kvm not found")
 		return nil
 	}
 	if !env.KVMExist {

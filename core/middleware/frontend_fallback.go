@@ -32,7 +32,7 @@ func isFrontendFallbackRequest(c *gin.Context) bool {
 	if strings.HasPrefix(path, "/api/") ||
 		strings.HasPrefix(path, "/assets/") ||
 		strings.HasPrefix(path, "/public") ||
-		strings.HasPrefix(path, "/1panel/swagger/") ||
+		strings.HasPrefix(path, "/nyala/swagger/") ||
 		path == "/favicon.ico" {
 		return false
 	}

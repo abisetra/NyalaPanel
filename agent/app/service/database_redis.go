@@ -100,7 +100,7 @@ func (u *RedisService) InstallCli(req dto.RedisCliInstall) (string, error) {
 		TaskID:   req.TaskID,
 		Name:     "1Panel-redis-cli-tools",
 		Image:    "redis:7.4.4",
-		Networks: []dto.ContainerNetwork{{Network: "1panel-network"}},
+		Networks: []dto.ContainerNetwork{{Network: "nyala-network"}},
 	}
 	running, err := taskRepo.GetFirst(
 		repo.WithByName(task.GetTaskName(item.Name, task.TaskCreate, task.TaskScopeContainer)),

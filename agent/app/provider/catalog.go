@@ -100,8 +100,8 @@ var catalog = map[string]Meta{
 			},
 		},
 	},
-	"1panel-ai-gateway": {
-		Key:            "1panel-ai-gateway",
+	"nyala-ai-gateway": {
+		Key:            "nyala-ai-gateway",
 		DisplayName:    "1Panel AI Gateway",
 		DisplayNameKey: "AIProvider1PanelGateway",
 		Sort:           30,

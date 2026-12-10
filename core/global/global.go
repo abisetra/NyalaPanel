@@ -1,6 +1,9 @@
 package global
 
 import (
+	"os"
+	"strings"
+
 	"github.com/1Panel-dev/1Panel/core/init/auth"
 	"github.com/1Panel-dev/1Panel/core/init/session/psession"
 	"github.com/go-playground/validator/v10"
@@ -34,30 +37,40 @@ var (
 
 type DBOption func(*gorm.DB) *gorm.DB
 
+// envOr mengembalikan nilai environment bila di-set, selain itu fallback.
+// URL resource NyalaPanel dapat dialihkan ke mirror sendiri tanpa rebuild
+// (FR-UPD-01, AGENTS.md aturan #6).
+func envOr(key, fallback string) string {
+	if v := strings.TrimSpace(os.Getenv(key)); v != "" {
+		return v
+	}
+	return fallback
+}
+
 func RepoURL() string {
 	if CONF.Base.IsEnterprise {
-		return "https://resource.fit2cloud.com/1panel/package/enterprise"
+		return envOr("NYALA_REPO_URL", "https://resource.fit2cloud.com/nyala/package/enterprise")
 	}
 	if CONF.Base.Edition != "intl" {
-		return "https://resource.fit2cloud.com/1panel/package/v2"
+		return envOr("NYALA_REPO_URL", "https://resource.fit2cloud.com/nyala/package/v2")
 	}
-	return "https://resource.1panel.pro/v2"
+	return envOr("NYALA_REPO_URL", "https://resource.1panel.pro/v2")
 }
 func ResourceURL() string {
 	if CONF.Base.IsEnterprise {
-		return "https://resource.fit2cloud.com/1panel/resource/v2"
+		return envOr("NYALA_RESOURCE_URL", "https://resource.fit2cloud.com/nyala/resource/v2")
 	}
 	if CONF.Base.Edition != "intl" {
-		return "https://resource.fit2cloud.com/1panel/resource/v2"
+		return envOr("NYALA_RESOURCE_URL", "https://resource.fit2cloud.com/nyala/resource/v2")
 	}
-	return "https://resource.1panel.pro/v2/resource"
+	return envOr("NYALA_RESOURCE_URL", "https://resource.1panel.pro/v2/resource")
 }
 func AppRepoURL() string {
 	if CONF.Base.IsEnterprise {
-		return "https://apps-assets.fit2cloud.com"
+		return envOr("NYALA_APPSTORE_URL", "https://apps-assets.fit2cloud.com")
 	}
 	if CONF.Base.Edition != "intl" {
-		return "https://apps-assets.fit2cloud.com"
+		return envOr("NYALA_APPSTORE_URL", "https://apps-assets.fit2cloud.com")
 	}
-	return "https://apps.1panel.pro"
+	return envOr("NYALA_APPSTORE_URL", "https://apps.1panel.pro")
 }

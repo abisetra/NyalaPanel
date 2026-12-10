@@ -14,7 +14,7 @@ import (
 	"github.com/1Panel-dev/1Panel/core/utils/publicshare"
 )
 
-const SockPath = "/etc/1panel/agent.sock"
+const SockPath = "/etc/nyala/agent.sock"
 
 var (
 	LocalAgentProxy *httputil.ReverseProxy

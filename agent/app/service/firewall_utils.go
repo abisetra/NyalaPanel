@@ -2742,7 +2742,7 @@ func firewallBackupDirectory(subsystem string) (string, error) {
 	default:
 		return "", filter.ErrInvalidRule
 	}
-	return filepath.Join(global.Dir.BaseDir, "1panel", "backup", "firewall", directory), nil
+	return filepath.Join(global.Dir.BaseDir, "nyala", "backup", "firewall", directory), nil
 }
 
 func readFirewallBackup(name string) ([]dto.FirewallRuleExportItem, error) {

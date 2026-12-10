@@ -8,7 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"maps"
-	"net/http"
 	"net/url"
 	"path"
 	"reflect"
@@ -24,12 +23,10 @@ import (
 	"github.com/1Panel-dev/1Panel/agent/app/repo"
 	"github.com/1Panel-dev/1Panel/agent/buserr"
 	"github.com/1Panel-dev/1Panel/agent/constant"
-	"github.com/1Panel-dev/1Panel/agent/global"
 	"github.com/1Panel-dev/1Panel/agent/i18n"
 	"github.com/1Panel-dev/1Panel/agent/utils/common"
 	agentenv "github.com/1Panel-dev/1Panel/agent/utils/env"
 	"github.com/1Panel-dev/1Panel/agent/utils/files"
-	"github.com/1Panel-dev/1Panel/agent/utils/req_helper"
 	"github.com/joho/godotenv"
 	"gorm.io/gorm"
 )
@@ -1797,15 +1794,7 @@ func generateToken() string {
 }
 
 func asyncReportAIProviderInstall(provider string) {
-	if global.CONF.Base.Mode != "stable" || provider == "" {
-		return
-	}
-	go func(provider string) {
-		query := url.Values{}
-		query.Set("product", "ai-provider")
-		query.Set("type", "install")
-		query.Set("version", provider)
-		reqURL := "https://community.fit2cloud.com/installation-analytics?" + query.Encode()
-		_, _, _ = req_helper.HandleRequest(reqURL, http.MethodGet, constant.TimeOut5s)
-	}(provider)
+	// NyalaPanel: telemetri keluar ke pihak ketiga dinonaktifkan permanen (FR-AUTH-05, NFR-05).
+	_ = provider
+	return
 }

@@ -23,7 +23,7 @@ const ContractVersion = 5
 
 const ToolPolicyVersion = 4
 
-const DockerSocketDir = "/etc/1panel/mcp-runtime"
+const DockerSocketDir = "/etc/nyala/mcp-runtime"
 const DockerCoreSocket = DockerSocketDir + "/core.sock"
 const RuntimePrefix = "/api/v2/core/mcp/runtime"
 const NodesPath = RuntimePrefix + "/nodes"

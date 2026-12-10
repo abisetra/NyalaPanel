@@ -35,7 +35,7 @@ func (s *MCPService) secretAEAD() (cipher.AEAD, error) {
 	if err != nil || master == "" {
 		return nil, unavailable
 	}
-	derived := sha256.Sum256([]byte("1panel:mcp-token:v1:" + master))
+	derived := sha256.Sum256([]byte("nyala:mcp-token:v1:" + master))
 	block, err := aes.NewCipher(derived[:])
 	if err != nil {
 		return nil, unavailable
@@ -257,5 +257,5 @@ func (s *MCPService) ExportMarkdown(owner auth.APIKeyOwner, req dto.MCPEnrollmen
 	if err != nil {
 		return nil, err
 	}
-	return &dto.MCPEnrollmentDocument{Filename: "1panel-mcp-" + key.ID + "-" + req.Client + ".md", Content: content}, nil
+	return &dto.MCPEnrollmentDocument{Filename: "nyala-mcp-" + key.ID + "-" + req.Client + ".md", Content: content}, nil
 }

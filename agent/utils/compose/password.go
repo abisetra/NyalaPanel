@@ -20,7 +20,7 @@ func RecreatePasswordService(ctx context.Context, filePath, projectName, service
 }
 
 func ValidatePasswordService(ctx context.Context, filePath, projectName, service, dockerHost string, environment map[string]string, content []byte) error {
-	candidate, err := os.CreateTemp("", "1panel-cluster-password-env-*")
+	candidate, err := os.CreateTemp("", "nyala-cluster-password-env-*")
 	if err != nil {
 		return err
 	}

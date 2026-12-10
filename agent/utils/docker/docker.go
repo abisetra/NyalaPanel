@@ -187,8 +187,8 @@ func CreateDefaultDockerNetwork() error {
 	}
 
 	defer cli.Close()
-	if !cli.NetworkExist("1panel-network") {
-		if err := cli.CreateNetwork("1panel-network"); err != nil {
+	if !cli.NetworkExist("nyala-network") {
+		if err := cli.CreateNetwork("nyala-network"); err != nil {
 			global.LOG.Warnf("create default docker network  error %s", err.Error())
 			return err
 		}

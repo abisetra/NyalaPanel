@@ -29,7 +29,7 @@ func Init() {
 
 func setOutput(logger *logrus.Logger, config global.LogConfig) {
 	writer, err := log.NewWriterFromConfig(&log.Config{
-		LogPath:            path.Join(global.CONF.Base.InstallDir, "1panel/log"),
+		LogPath:            path.Join(global.CONF.Base.InstallDir, "nyala/log"),
 		FileName:           config.LogName,
 		TimeTagFormat:      FileTImeFormat,
 		MaxRemain:          config.MaxBackup,

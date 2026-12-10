@@ -594,7 +594,7 @@ func (f FileOp) DownloadFileWithProcess(rawURL, dst, key string, options Downloa
 			process.Attempt = attempt
 			saveDownloadProcess(process)
 		}
-		part := filepath.Join(filepath.Dir(dst), ".1panel-download-"+rand.Text()+".part")
+		part := filepath.Join(filepath.Dir(dst), ".nyala-download-"+rand.Text()+".part")
 		out, runErr := os.OpenFile(part, os.O_RDWR|os.O_CREATE|os.O_EXCL, 0666)
 		var record string
 		var partInfo os.FileInfo
@@ -1114,7 +1114,7 @@ func CleanupInterruptedDownloads() error {
 		data, err := os.ReadFile(recordPath)
 		var record downloadPartRecord
 		if err != nil || json.Unmarshal(data, &record) != nil || !filepath.IsAbs(record.Path) ||
-			!strings.HasPrefix(filepath.Base(record.Path), ".1panel-download-") ||
+			!strings.HasPrefix(filepath.Base(record.Path), ".nyala-download-") ||
 			filepath.Base(record.Path)+".json" != entry.Name() {
 			errs = append(errs, fmt.Errorf("invalid download recovery record: %s", entry.Name()))
 			continue

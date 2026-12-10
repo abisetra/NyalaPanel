@@ -4,7 +4,7 @@ import "github.com/gin-gonic/gin"
 
 // AuditClientIPContextKey stores the global trusted-proxy result for one request.
 // Only the server's early audit middleware should populate it.
-const AuditClientIPContextKey = "1panel.audit_client_ip"
+const AuditClientIPContextKey = "nyala.audit_client_ip"
 
 // AuditClientIP preserves a successfully authenticated API key's own proxy
 // policy, then uses the global request snapshot, or finally the TCP peer.

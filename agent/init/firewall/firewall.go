@@ -153,7 +153,7 @@ func needInit() bool {
 		return true
 	}
 	defer file.Close()
-	fmt.Fprintf(file, "Boot Mark for 1panel\n")
+	fmt.Fprintf(file, "Boot Mark for nyala\n")
 	return true
 }
 

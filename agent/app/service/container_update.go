@@ -324,7 +324,7 @@ const (
 	containerUpgradePullTimeout     = 30 * time.Minute
 	containerUpgradeReplaceTimeout  = 15 * time.Minute
 	containerUpgradeRecoveryTimeout = 5 * time.Minute
-	containerUpgradeOwnerLabel      = "io.1panel.upgrade.original-id"
+	containerUpgradeOwnerLabel      = "io.nyala.upgrade.original-id"
 )
 
 // Reconcile against Docker's actual state: a failed request may already have
@@ -828,7 +828,7 @@ func containerSwitchBackupName(containerID string) string {
 	if len(containerID) > 12 {
 		containerID = containerID[:12]
 	}
-	return "1panel-backup-" + containerID
+	return "nyala-backup-" + containerID
 }
 
 func restartOriginalContainer(ctx context.Context, cli containerSwitchClient, containerID string) error {

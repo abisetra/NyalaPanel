@@ -627,7 +627,7 @@ func (w WebsiteSSLService) obtainSSL(id uint, autoRenew bool) error {
 }
 
 func runShellScriptFile(workDir, shell string, logger *log.Logger) error {
-	file, err := os.CreateTemp("", "1panel-shell-*.sh")
+	file, err := os.CreateTemp("", "nyala-shell-*.sh")
 	if err != nil {
 		return err
 	}

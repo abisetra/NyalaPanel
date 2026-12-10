@@ -43,7 +43,7 @@ import (
 
 const sshPath = "/etc/ssh/sshd_config"
 const defaultSSHPort = "22"
-const sshManagedMarker = "# config by 1panel"
+const sshManagedMarker = "# config by nyala"
 const defaultSSHLogDir = "/var/log"
 
 type SSHService struct{}
@@ -821,7 +821,7 @@ func (u *SSHService) ExportLog(ctx *gin.Context, req dto.SearchSSHLog) (string, 
 	if len(logs) == 0 {
 		return "", buserr.New("ErrRecordNotFound")
 	}
-	tmpFileName := path.Join(global.Dir.TmpDir, "export/ssh-log", fmt.Sprintf("1panel-ssh-log-%s.csv", time.Now().Format(constant.DateTimeSlimLayout)))
+	tmpFileName := path.Join(global.Dir.TmpDir, "export/ssh-log", fmt.Sprintf("nyala-ssh-log-%s.csv", time.Now().Format(constant.DateTimeSlimLayout)))
 	if _, err := os.Stat(path.Dir(tmpFileName)); err != nil {
 		_ = os.MkdirAll(path.Dir(tmpFileName), constant.DirPerm)
 	}

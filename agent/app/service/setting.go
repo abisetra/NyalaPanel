@@ -120,7 +120,7 @@ func (u *SettingService) GetFileHistorySettingInfo() (*response.FileHistorySetti
 func (u *SettingService) GetWebsiteDir() string {
 	value, _ := settingRepo.GetValueByKey("WEBSITE_DIR")
 	if value == "" {
-		return path.Join(global.Dir.BaseDir, "1panel", "www")
+		return path.Join(global.Dir.BaseDir, "nyala", "www")
 	}
 	return value
 }

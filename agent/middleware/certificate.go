@@ -16,7 +16,7 @@ import (
 )
 
 var loadNodeProxyID = func() (string, error) {
-	return cmd.NewCommandMgr(cmd.WithTimeout(20*time.Second)).RunWithStdout("cat", "/etc/1panel/.nodeProxyID")
+	return cmd.NewCommandMgr(cmd.WithTimeout(20*time.Second)).RunWithStdout("cat", "/etc/nyala/.nodeProxyID")
 }
 
 func Certificate() gin.HandlerFunc {

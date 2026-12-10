@@ -1210,7 +1210,7 @@ func replaceUpgradePath(sourceRoot, targetRoot, relativePath string) error {
 }
 
 func createUpgradeFileSnapshot(installPath string, paths []string) (*upgradeFileSnapshot, error) {
-	backupPath, err := os.MkdirTemp("", "1panel-app-upgrade-*")
+	backupPath, err := os.MkdirTemp("", "nyala-app-upgrade-*")
 	if err != nil {
 		return nil, err
 	}

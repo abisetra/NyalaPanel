@@ -502,7 +502,7 @@ func deleteAppInstall(deleteReq request.AppInstallDelete) error {
 		}
 
 		_ = backupRepo.DeleteRecord(ctx, repo.WithByType("app"), repo.WithByName(install.App.Key), repo.WithByDetailName(install.Name))
-		uploadDir := path.Join(global.Dir.BaseDir, fmt.Sprintf("1panel/uploads/app/%s/%s", install.App.Key, install.Name))
+		uploadDir := path.Join(global.Dir.BaseDir, fmt.Sprintf("nyala/uploads/app/%s/%s", install.App.Key, install.Name))
 		if _, err := os.Stat(uploadDir); err == nil {
 			_ = os.RemoveAll(uploadDir)
 		}
@@ -917,7 +917,7 @@ func mergeOpenrestyModuleVolumes(serviceValue, oldServiceValue map[string]interf
 		if !ok {
 			continue
 		}
-		if !strings.Contains(containerPath, nginxModuleEnabledConfDir) && !strings.Contains(containerPath, "nginx/modules/1panel") {
+		if !strings.Contains(containerPath, nginxModuleEnabledConfDir) && !strings.Contains(containerPath, "nginx/modules/nyala") {
 			continue
 		}
 		if _, ok = existing[containerPath]; ok {
@@ -1137,7 +1137,7 @@ func downloadApp(app model.App, appDetail model.AppDetail, appInstall *model.App
 	if err != nil {
 		return err
 	}
-	cacheVersionPath := path.Join(appVersionDir, ".1panel-appstore-version")
+	cacheVersionPath := path.Join(appVersionDir, ".nyala-appstore-version")
 	if !appDetail.Update && fileOp.Stat(appVersionDir) {
 		if cachedVersion, readErr := os.ReadFile(cacheVersionPath); readErr == nil && string(cachedVersion) == storeVersion {
 			return nil

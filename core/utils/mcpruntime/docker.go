@@ -18,9 +18,9 @@ import (
 )
 
 const (
-	DockerImageRepository = "1panel/mcp-server"
+	DockerImageRepository = "nyala/mcp-server"
 	DefaultDockerImage    = DockerImageRepository + ":v2.0.0"
-	DockerContainerName   = "1panel-mcp"
+	DockerContainerName   = "nyala-mcp"
 	dockerAgentEndpoint   = "http://agent/internal/mcp/docker"
 )
 
@@ -108,7 +108,7 @@ type dockerResponse struct {
 
 func NewDocker(port int, image string) *DockerManager {
 	transport := &http.Transport{Proxy: nil, DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
-		return (&net.Dialer{Timeout: 5 * time.Second}).DialContext(ctx, "unix", "/etc/1panel/agent.sock")
+		return (&net.Dialer{Timeout: 5 * time.Second}).DialContext(ctx, "unix", "/etc/nyala/agent.sock")
 	}, MaxIdleConns: 1, IdleConnTimeout: 30 * time.Second}
 	return &DockerManager{port: port, image: image, client: &http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}}
 }

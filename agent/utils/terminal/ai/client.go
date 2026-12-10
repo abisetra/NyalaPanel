@@ -17,7 +17,7 @@ import (
 
 const (
 	defaultTimeout        = 30 * time.Second
-	defaultUserAgent      = "1panel-terminal-ai/1.0"
+	defaultUserAgent      = "nyala-terminal-ai/1.0"
 	defaultAnthropicToken = 1024
 	defaultTerminalTokens = 8192
 )

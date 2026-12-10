@@ -35,7 +35,7 @@ import (
 )
 
 const (
-	masterSocketDir          = "/etc/1panel"
+	masterSocketDir          = "/etc/nyala"
 	masterSocketPath         = masterSocketDir + "/agent.sock"
 	masterSocketDirPerm      = 0o700
 	masterSocketFilePerm     = 0o600

@@ -69,7 +69,7 @@ func (mcpWebsiteHTTPTransport) Call(ctx context.Context, request mcpWebsiteAgent
 	ctx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
 	transport := &http.Transport{Proxy: nil, DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
-		return (&net.Dialer{Timeout: 5 * time.Second}).DialContext(ctx, "unix", "/etc/1panel/agent.sock")
+		return (&net.Dialer{Timeout: 5 * time.Second}).DialContext(ctx, "unix", "/etc/nyala/agent.sock")
 	}}
 	defer transport.CloseIdleConnections()
 	client := &http.Client{Transport: transport, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}

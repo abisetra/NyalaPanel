@@ -350,7 +350,7 @@ func (u *BackupService) checkBackupConn(backup *model.BackupAccount) (bool, erro
 	if err != nil {
 		return false, err
 	}
-	fileItem := path.Join(global.Dir.BaseDir, "1panel/tmp/test/1panel")
+	fileItem := path.Join(global.Dir.BaseDir, "nyala/tmp/test/nyala")
 	if _, err := os.Stat(path.Dir(fileItem)); err != nil && os.IsNotExist(err) {
 		if err = os.MkdirAll(path.Dir(fileItem), os.ModePerm); err != nil {
 			return false, err
@@ -368,7 +368,7 @@ func (u *BackupService) checkBackupConn(backup *model.BackupAccount) (bool, erro
 	_, _ = write.WriteString("1Panelアカウントのテストファイルをバックアップします。\n")
 	write.Flush()
 
-	targetPath := path.Join(backup.BackupPath, "test/1panel")
+	targetPath := path.Join(backup.BackupPath, "test/nyala")
 	if backup.Type != constant.Sftp && backup.Type != constant.Local && targetPath != "/" {
 		targetPath = strings.TrimPrefix(targetPath, "/")
 	}
@@ -376,7 +376,7 @@ func (u *BackupService) checkBackupConn(backup *model.BackupAccount) (bool, erro
 	if _, err := client.Upload(context.Background(), fileItem, targetPath); err != nil {
 		return false, err
 	}
-	_, _ = client.Delete(path.Join(backup.BackupPath, "test/1panel"))
+	_, _ = client.Delete(path.Join(backup.BackupPath, "test/nyala"))
 	return true, nil
 }
 

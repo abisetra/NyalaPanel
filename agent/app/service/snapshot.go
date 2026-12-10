@@ -77,7 +77,7 @@ func (u *SnapshotService) SnapshotImport(req dto.SnapshotImport) error {
 	}
 	for _, snap := range req.Names {
 		shortName := strings.ReplaceAll(snap, "snapshot-", "")
-		shortName = strings.ReplaceAll(shortName, "1panel-", "")
+		shortName = strings.ReplaceAll(shortName, "nyala-", "")
 		shortName = strings.ReplaceAll(shortName, "core-", "")
 		shortName = strings.ReplaceAll(shortName, "agent-", "")
 		nameItems := strings.Split(shortName, "-linux")
@@ -439,7 +439,7 @@ func loadFile(pathItem string, index int, fileOp fileUtils.FileOp) ([]dto.DataTr
 }
 
 func checkSnapshotIsOk(name string) bool {
-	names := []string{"1panel-core-v2.", "1panel-agent-v2.", "1panel-v2.", "snapshot-1panel-core-v2.", "snapshot-1panel-agent-v2."}
+	names := []string{"nyala-core-v2.", "nyala-agent-v2.", "nyala-v2.", "snapshot-nyala-core-v2.", "snapshot-nyala-agent-v2."}
 	for _, item := range names {
 		if strings.HasPrefix(name, item) {
 			return true

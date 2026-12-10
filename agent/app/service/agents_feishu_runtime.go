@@ -39,7 +39,7 @@ func bundledFeishuImage(image string) (string, error) {
 		defer done()
 		_ = cli.ContainerRemove(cleanup, created.ID, container.RemoveOptions{Force: true, RemoveVolumes: true})
 	}()
-	if _, err = cli.ContainerStatPath(ctx, created.ID, "/app/.1panel-feishu-bundled-v1"); err != nil {
+	if _, err = cli.ContainerStatPath(ctx, created.ID, "/app/.nyala-feishu-bundled-v1"); err != nil {
 		return "", buserr.New("ErrFeishuImageRequired")
 	}
 	return info.ID, nil
@@ -72,7 +72,7 @@ func validateFeishuImageConfig(image, configPath string) error {
 	}
 	user := fmt.Sprintf("%d:%d", uid, gid)
 	tmpfs := fmt.Sprintf("/tmp:rw,mode=0700,uid=%d,gid=%d", uid, gid)
-	name := "1panel-feishu-" + strings.TrimSuffix(filepath.Base(configPath), ".json")
+	name := "nyala-feishu-" + strings.TrimSuffix(filepath.Base(configPath), ".json")
 	mgr := cmd.NewCommandMgr(cmd.WithTimeout(2 * time.Minute))
 	defer func() { _ = cmd.NewCommandMgr(cmd.WithTimeout(15*time.Second)).Run("docker", "rm", "-f", "-v", name) }()
 	out, runErr := mgr.RunWithStdout("docker", "run", "--name", name, "--rm", "--network", "none", "--read-only", "--user", user,

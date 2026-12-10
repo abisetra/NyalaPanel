@@ -106,7 +106,7 @@ func replacePathAuthFile(name string, data []byte, original os.FileInfo) error {
 	if data == nil {
 		return os.Remove(name)
 	}
-	f, err := os.CreateTemp(filepath.Dir(name), ".1panel-path-auth-*")
+	f, err := os.CreateTemp(filepath.Dir(name), ".nyala-path-auth-*")
 	if err != nil {
 		return err
 	}

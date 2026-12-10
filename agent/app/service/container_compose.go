@@ -319,7 +319,7 @@ func resolveComposeCreateProjectName(req dto.ComposeCreate) (string, error) {
 	if req.From == "path" {
 		envPath, err := createComposeTempFile(
 			filepath.Dir(primaryComposePath(req.Path)),
-			".1panel-compose-*.env",
+			".nyala-compose-*.env",
 			req.Env,
 		)
 		if err != nil {
@@ -336,13 +336,13 @@ func resolveComposeCreateProjectName(req dto.ComposeCreate) (string, error) {
 	}
 	defer cleanupDir()
 
-	composePath, err := createComposeTempFile(dir, ".1panel-compose-*.yml", req.File)
+	composePath, err := createComposeTempFile(dir, ".nyala-compose-*.yml", req.File)
 	if err != nil {
 		return "", err
 	}
 	defer os.Remove(composePath)
 
-	envPath, err := createComposeTempFile(dir, ".1panel-compose-*.env", req.Env)
+	envPath, err := createComposeTempFile(dir, ".nyala-compose-*.env", req.Env)
 	if err != nil {
 		return "", err
 	}

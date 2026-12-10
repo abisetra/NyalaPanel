@@ -57,7 +57,7 @@ var InitSetting = &gormigrate.Migration{
 				return err
 			}
 		}
-		_ = ctl_conf.UpdateInFile("/usr/local/bin/1pctl", "ORIGINAL_PASSWORD", "**********")
+		_ = ctl_conf.UpdateInFile("/usr/local/bin/nyalactl", "ORIGINAL_PASSWORD", "**********")
 		if err := tx.Create(&model.Setting{Key: "Theme", Value: "light"}).Error; err != nil {
 			return err
 		}
@@ -67,7 +67,7 @@ var InitSetting = &gormigrate.Migration{
 		if err := tx.Create(&model.Setting{Key: "MenuAccordion", Value: constant.StatusDisable}).Error; err != nil {
 			return err
 		}
-		if err := tx.Create(&model.Setting{Key: "PanelName", Value: "1Panel"}).Error; err != nil {
+		if err := tx.Create(&model.Setting{Key: "PanelName", Value: "NyalaPanel"}).Error; err != nil {
 			return err
 		}
 		if err := tx.Create(&model.Setting{Key: "Edition", Value: global.CONF.Base.Edition}).Error; err != nil {
@@ -330,7 +330,7 @@ var InitOneDrive = &gormigrate.Migration{
 		if err := tx.Create(&model.BackupAccount{
 			Name: "localhost",
 			Type: "LOCAL",
-			Vars: fmt.Sprintf("{\"dir\":\"%s\"}", path.Join(global.CONF.Base.InstallDir, "1panel/backup")),
+			Vars: fmt.Sprintf("{\"dir\":\"%s\"}", path.Join(global.CONF.Base.InstallDir, "nyala/backup")),
 		}).Error; err != nil {
 			return err
 		}

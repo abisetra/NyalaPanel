@@ -295,7 +295,7 @@ func (c *ClamService) Delete(req dto.ClamDelete) error {
 		}
 		_ = c.CleanRecord(clam.ID)
 		if req.RemoveInfected {
-			_ = os.RemoveAll(path.Join(clam.InfectedDir, "1panel-infected", clam.Name))
+			_ = os.RemoveAll(path.Join(clam.InfectedDir, "nyala-infected", clam.Name))
 		}
 		if err := clamRepo.Delete(repo.WithByID(id)); err != nil {
 			return err

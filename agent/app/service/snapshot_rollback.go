@@ -38,25 +38,25 @@ func (u *SnapshotService) SnapshotRollback(req dto.SnapshotRecover) error {
 
 		FileOp := files.NewFileOp()
 		taskItem.AddSubTask(
-			i18n.GetWithName("SnapCopy", "/usr/local/bin/1pctl"),
+			i18n.GetWithName("SnapCopy", "/usr/local/bin/nyalactl"),
 			func(t *task.Task) error {
-				return FileOp.CopyFile(path.Join(baseDir, "1pctl"), "/usr/local/bin")
+				return FileOp.CopyFile(path.Join(baseDir, "nyalactl"), "/usr/local/bin")
 			},
 			nil,
 		)
 		if global.IsMaster {
 			taskItem.AddSubTask(
-				i18n.GetWithName("SnapCopy", "/usr/local/bin/1panel-core"),
+				i18n.GetWithName("SnapCopy", "/usr/local/bin/nyala-core"),
 				func(t *task.Task) error {
-					return FileOp.CopyFile(path.Join(baseDir, "1panel"), "/usr/local/bin")
+					return FileOp.CopyFile(path.Join(baseDir, "nyala"), "/usr/local/bin")
 				},
 				nil,
 			)
 		}
 		taskItem.AddSubTask(
-			i18n.GetWithName("SnapCopy", "/usr/local/bin/1panel-agent"),
+			i18n.GetWithName("SnapCopy", "/usr/local/bin/nyala-agent"),
 			func(t *task.Task) error {
-				return FileOp.CopyFile(path.Join(baseDir, "1panel-agent"), "/usr/local/bin")
+				return FileOp.CopyFile(path.Join(baseDir, "nyala-agent"), "/usr/local/bin")
 			},
 			nil,
 		)
@@ -106,10 +106,10 @@ func (u *SnapshotService) SnapshotRollback(req dto.SnapshotRecover) error {
 		taskItem.AddSubTask(
 			i18n.GetWithName("SnapCopy", global.Dir.BaseDir),
 			func(t *task.Task) error {
-				if err := os.Chmod(path.Join(rootDir, "1panel/db"), 0700); err != nil {
+				if err := os.Chmod(path.Join(rootDir, "nyala/db"), 0700); err != nil {
 					return err
 				}
-				return FileOp.CopyDir(path.Join(rootDir, "1panel"), global.Dir.BaseDir)
+				return FileOp.CopyDir(path.Join(rootDir, "nyala"), global.Dir.BaseDir)
 			},
 			nil,
 		)

@@ -82,7 +82,7 @@ var WebUrlMap = map[string]struct{}{
 	"/ai/gpu/history":           {},
 	"/ai/mcp":                   {},
 	"/ai/mcp/server":            {},
-	"/ai/mcp/1panel":            {},
+	"/ai/mcp/nyala":            {},
 	"/ai/agents/agent":          {},
 
 	"/containers":                   {},

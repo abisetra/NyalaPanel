@@ -270,7 +270,7 @@ func (u *ScriptService) sync(req dto.OperateByTaskID, versionRes []byte) error {
 			return fmt.Errorf("the format of data.yaml is err: %v", err)
 		}
 
-		tmpDir := path.Join(global.CONF.Base.InstallDir, "1panel/tmp/script")
+		tmpDir := path.Join(global.CONF.Base.InstallDir, "nyala/tmp/script")
 		if _, err := os.Stat(tmpDir); err != nil {
 			_ = os.MkdirAll(tmpDir, 0755)
 		}

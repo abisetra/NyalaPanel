@@ -16,7 +16,7 @@ import (
 	"github.com/compose-spec/compose-go/v2/types"
 )
 
-const modelNUMAKey = "x-1panel-numa"
+const modelNUMAKey = "x-nyala-numa"
 
 type modelNUMAState struct {
 	Config    dto.ModelNUMAConfig    `json:"config"`

@@ -966,7 +966,7 @@ func (s *FirewallService) ensureWebsitePorts(ctx context.Context, ports map[stri
 	if err != nil {
 		return err
 	}
-	const comment = "1panel website"
+	const comment = "nyala website"
 	rules := make([]filter.FirewallRule, 0, len(ports))
 	var scopes []filter.Scope
 	seenScopes := make(map[string]bool)

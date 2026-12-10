@@ -1721,7 +1721,7 @@ func writeSSLSyncFiles(dir, pem, key string) error {
 }
 
 func replaceSSLSyncFile(dir, name, content string) error {
-	file, err := os.CreateTemp(dir, ".1panel-ssl-*")
+	file, err := os.CreateTemp(dir, ".nyala-ssl-*")
 	if err != nil {
 		return err
 	}

@@ -612,7 +612,7 @@ func handleParams(create request.RuntimeCreate, projectDir string) (composeConte
 		create.Params["CONTAINER_PACKAGE_URL"] = create.Source
 		siteDir, _ := settingRepo.Get(settingRepo.WithByKey("WEBSITE_DIR"))
 		if siteDir.Value == "" {
-			siteDir.Value = path.Join(global.Dir.BaseDir, "1panel", "www")
+			siteDir.Value = path.Join(global.Dir.BaseDir, "nyala", "www")
 		}
 		create.Params["PANEL_WEBSITE_DIR"] = siteDir.Value
 		composeContent, err = handleEnvironments(composeContent, create, projectDir)

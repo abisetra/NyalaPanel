@@ -119,7 +119,7 @@ func (u *CommandService) Export() (string, error) {
 			Command: item.Command,
 		})
 	}
-	tmpFileName := path.Join(global.CONF.Base.InstallDir, "1panel/tmp/export/commands", fmt.Sprintf("1panel-commands-%s.csv", time.Now().Format(constant.DateTimeSlimLayout)))
+	tmpFileName := path.Join(global.CONF.Base.InstallDir, "nyala/tmp/export/commands", fmt.Sprintf("nyala-commands-%s.csv", time.Now().Format(constant.DateTimeSlimLayout)))
 	if _, err := os.Stat(path.Dir(tmpFileName)); err != nil {
 		_ = os.MkdirAll(path.Dir(tmpFileName), constant.DirPerm)
 	}

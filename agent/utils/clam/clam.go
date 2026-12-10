@@ -25,7 +25,7 @@ func AddScanTask(taskItem *task.Task, clam model.Clam, timeNow string) {
 		case "remove":
 			strategy = "--remove"
 		case "move", "copy":
-			dir := path.Join(clam.InfectedDir, "1panel-infected", clam.Name, timeNow)
+			dir := path.Join(clam.InfectedDir, "nyala-infected", clam.Name, timeNow)
 			taskItem.Log("infected dir: " + dir)
 			if _, err := os.Stat(dir); err != nil {
 				_ = os.MkdirAll(dir, os.ModePerm)

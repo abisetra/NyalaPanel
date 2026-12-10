@@ -434,7 +434,7 @@ func compilePolicy(policy Policy) [][]string {
 		base = append(base, "--ctorigdst", policy.HostIP)
 	}
 	base = append(base, "--ctorigdstport", strconv.Itoa(int(policy.HostPort)))
-	comment := "1panel-docker:" + policy.UUID
+	comment := "nyala-docker:" + policy.UUID
 	if policy.Mode == ModeAll || policy.Mode == ModeAcceptAll {
 		target := "DROP"
 		if policy.Mode == ModeAcceptAll {

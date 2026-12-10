@@ -212,7 +212,7 @@ func cleanUnusedNetworks(t *task.Task, cli *client.Client) error {
 			return err
 		}
 		switch n.Name {
-		case "none", "host", "bridge", "1panel-network":
+		case "none", "host", "bridge", "nyala-network":
 			skipped++
 			continue
 		}

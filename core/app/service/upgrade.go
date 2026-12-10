@@ -45,22 +45,22 @@ func loadServiceInfo() (serviceInfo, error) {
 		global.LOG.Errorf("get service path failed: %v", err)
 		return serviceInfo{}, err
 	}
-	coreName, err := controller.LoadServiceName("1panel-core")
+	coreName, err := controller.LoadServiceName("nyala-core")
 	if err != nil {
 		global.LOG.Errorf("load core service name failed: %v", err)
 		return serviceInfo{}, err
 	}
-	agentName, err := controller.LoadServiceName("1panel-agent")
+	agentName, err := controller.LoadServiceName("nyala-agent")
 	if err != nil {
 		global.LOG.Errorf("load agent service name failed: %v", err)
 		return serviceInfo{}, err
 	}
-	selCoreName, err := controller.SelectInitScript("1panel-core")
+	selCoreName, err := controller.SelectInitScript("nyala-core")
 	if err != nil {
 		global.LOG.Errorf("select core init script failed: %v", err)
 		return serviceInfo{}, err
 	}
-	selAgentName, err := controller.SelectInitScript("1panel-agent")
+	selAgentName, err := controller.SelectInitScript("nyala-agent")
 	if err != nil {
 		global.LOG.Errorf("select agent init script failed: %v", err)
 		return serviceInfo{}, err
@@ -123,7 +123,7 @@ func (u *UpgradeService) SearchUpgrade() (*dto.UpgradeInfo, error) {
 	if strings.HasPrefix(upgrade.TestVersion, upgrade.LatestVersion+"-beta") {
 		upgrade.TestVersion = ""
 	}
-	notes, err := u.loadReleaseNotes(fmt.Sprintf("%s/%s/%s/release/1panel-%s-release-notes", global.RepoURL(), mode, itemVersion, itemVersion))
+	notes, err := u.loadReleaseNotes(fmt.Sprintf("%s/%s/%s/release/nyala-%s-release-notes", global.RepoURL(), mode, itemVersion, itemVersion))
 	if err != nil {
 		return nil, fmt.Errorf("load releases-notes of version %s failed, err: %v", itemVersion, err)
 	}
@@ -136,7 +136,7 @@ func (u *UpgradeService) LoadNotes(req dto.Upgrade) (string, error) {
 	if strings.Contains(req.Version, "beta") {
 		mode = "beta"
 	}
-	notes, err := u.loadReleaseNotes(fmt.Sprintf("%s/%s/%s/release/1panel-%s-release-notes", global.RepoURL(), mode, req.Version, req.Version))
+	notes, err := u.loadReleaseNotes(fmt.Sprintf("%s/%s/%s/release/nyala-%s-release-notes", global.RepoURL(), mode, req.Version, req.Version))
 	if err != nil {
 		return "", fmt.Errorf("load releases-notes of version %s failed, err: %v", req.Version, err)
 	}
@@ -157,7 +157,7 @@ func (u *UpgradeService) Upgrade(req dto.Upgrade) error {
 		return err
 	}
 
-	baseDir := path.Join(global.CONF.Base.InstallDir, fmt.Sprintf("1panel/tmp/upgrade/%s", req.Version))
+	baseDir := path.Join(global.CONF.Base.InstallDir, fmt.Sprintf("nyala/tmp/upgrade/%s", req.Version))
 	downloadDir := path.Join(baseDir, "downloads")
 	_ = os.RemoveAll(baseDir)
 	originalDir := path.Join(baseDir, "original")
@@ -173,7 +173,7 @@ func (u *UpgradeService) Upgrade(req dto.Upgrade) error {
 		mode = "beta"
 	}
 	downloadPath := fmt.Sprintf("%s/%s/%s/release", global.RepoURL(), mode, req.Version)
-	fileName := fmt.Sprintf("1panel-%s-%s-%s.tar.gz", req.Version, "linux", itemArch)
+	fileName := fmt.Sprintf("nyala-%s-%s-%s.tar.gz", req.Version, "linux", itemArch)
 	_ = settingRepo.Update("SystemStatus", "Upgrading")
 	go func() {
 		oldLang := ctl_conf.Load("LANGUAGE")
@@ -203,32 +203,32 @@ func (u *UpgradeService) Upgrade(req dto.Upgrade) error {
 
 		global.LOG.Info("backup original data successful, now start to upgrade!")
 
-		if err := files.CopyFileWithRename(path.Join(tmpDir, "1panel-core"), "/usr/local/bin/1panel-core"); err != nil {
-			global.LOG.Errorf("upgrade 1panel-core failed, err: %v", err)
+		if err := files.CopyFileWithRename(path.Join(tmpDir, "nyala-core"), "/usr/local/bin/nyala-core"); err != nil {
+			global.LOG.Errorf("upgrade nyala-core failed, err: %v", err)
 			_ = settingRepo.Update("SystemStatus", "Free")
 			u.handleRollback(originalDir, 1, svcInfo)
 			return
 		}
-		if err := files.CopyFileWithRename(path.Join(tmpDir, "1panel-agent"), "/usr/local/bin/1panel-agent"); err != nil {
-			global.LOG.Errorf("upgrade 1panel-agent failed, err: %v", err)
+		if err := files.CopyFileWithRename(path.Join(tmpDir, "nyala-agent"), "/usr/local/bin/nyala-agent"); err != nil {
+			global.LOG.Errorf("upgrade nyala-agent failed, err: %v", err)
 			_ = settingRepo.Update("SystemStatus", "Free")
 			u.handleRollback(originalDir, 1, svcInfo)
 			return
 		}
 
-		if err := files.CopyFileWithRename(path.Join(tmpDir, "1pctl"), "/usr/local/bin/1pctl"); err != nil {
-			global.LOG.Errorf("upgrade 1pctl failed, err: %v", err)
+		if err := files.CopyFileWithRename(path.Join(tmpDir, "nyalactl"), "/usr/local/bin/nyalactl"); err != nil {
+			global.LOG.Errorf("upgrade nyalactl failed, err: %v", err)
 			_ = settingRepo.Update("SystemStatus", "Free")
 			u.handleRollback(originalDir, 2, svcInfo)
 			return
 		}
-		if err := ctl_conf.UpdateInFile("/usr/local/bin/1pctl", "BASE_DIR", global.CONF.Base.InstallDir); err != nil {
-			global.LOG.Errorf("upgrade basedir in 1pctl failed, err: %v", err)
+		if err := ctl_conf.UpdateInFile("/usr/local/bin/nyalactl", "BASE_DIR", global.CONF.Base.InstallDir); err != nil {
+			global.LOG.Errorf("upgrade basedir in nyalactl failed, err: %v", err)
 			u.handleRollback(originalDir, 2, svcInfo)
 			return
 		}
-		if err := ctl_conf.UpdateInFile("/usr/local/bin/1pctl", "LANGUAGE", oldLang); err != nil {
-			global.LOG.Errorf("upgrade basedir in 1pctl failed, err: %v", err)
+		if err := ctl_conf.UpdateInFile("/usr/local/bin/nyalactl", "LANGUAGE", oldLang); err != nil {
+			global.LOG.Errorf("upgrade basedir in nyalactl failed, err: %v", err)
 			u.handleRollback(originalDir, 2, svcInfo)
 			return
 		}
@@ -253,7 +253,7 @@ func (u *UpgradeService) Upgrade(req dto.Upgrade) error {
 			u.handleRollback(originalDir, 4, svcInfo)
 			return
 		}
-		if err := files.CopyFileWithRename(path.Join(tmpDir, "GeoIP.mmdb"), path.Join(global.CONF.Base.InstallDir, "1panel/geo/GeoIP.mmdb")); err != nil {
+		if err := files.CopyFileWithRename(path.Join(tmpDir, "GeoIP.mmdb"), path.Join(global.CONF.Base.InstallDir, "nyala/geo/GeoIP.mmdb")); err != nil {
 			global.LOG.Warnf("Update GeoIP database failed: %v", err)
 			_ = settingRepo.Update("SystemStatus", "Free")
 			u.handleRollback(originalDir, 4, svcInfo)
@@ -301,7 +301,7 @@ func (u *UpgradeService) LoadRelease() ([]dto.ReleasesNotes, error) {
 	docSource, _ := settingRepo.GetValueByKey("DocSource")
 	lang, _ := settingRepo.GetValueByKey("Language")
 	var notes []dto.ReleasesNotes
-	url := "https://docs.fit2cloud.com/1panel/changelog/"
+	url := "https://docs.fit2cloud.com/nyala/changelog/"
 	useIntlDocs := false
 	lang = strings.ToLower(strings.TrimSpace(lang))
 	if docSource == "withByRegion" {
@@ -464,13 +464,13 @@ func checkUpgradeSpace() error {
 }
 
 func (u *UpgradeService) handleBackup(originalDir string, svcInfo serviceInfo) error {
-	if err := files.CopyItem(false, true, "/usr/local/bin/1panel-core", originalDir); err != nil {
+	if err := files.CopyItem(false, true, "/usr/local/bin/nyala-core", originalDir); err != nil {
 		return err
 	}
-	if err := files.CopyItem(false, true, "/usr/local/bin/1panel-agent", originalDir); err != nil {
+	if err := files.CopyItem(false, true, "/usr/local/bin/nyala-agent", originalDir); err != nil {
 		return err
 	}
-	if err := files.CopyItem(false, true, "/usr/local/bin/1pctl", originalDir); err != nil {
+	if err := files.CopyItem(false, true, "/usr/local/bin/nyalactl", originalDir); err != nil {
 		return err
 	}
 	if err := files.CopyItem(true, true, "/usr/local/bin/lang", originalDir); err != nil {
@@ -482,10 +482,10 @@ func (u *UpgradeService) handleBackup(originalDir string, svcInfo serviceInfo) e
 	if err := files.CopyItem(false, true, path.Join(svcInfo.basePath, svcInfo.agentName), originalDir); err != nil {
 		return err
 	}
-	if err := files.CopyItem(true, true, path.Join(global.CONF.Base.InstallDir, "1panel/db"), originalDir); err != nil {
+	if err := files.CopyItem(true, true, path.Join(global.CONF.Base.InstallDir, "nyala/db"), originalDir); err != nil {
 		return err
 	}
-	if err := files.CopyItem(false, true, path.Join(global.CONF.Base.InstallDir, "1panel/geo/GeoIP.mmdb"), originalDir); err != nil {
+	if err := files.CopyItem(false, true, path.Join(global.CONF.Base.InstallDir, "nyala/geo/GeoIP.mmdb"), originalDir); err != nil {
 		return err
 	}
 	return nil
@@ -493,25 +493,25 @@ func (u *UpgradeService) handleBackup(originalDir string, svcInfo serviceInfo) e
 
 func (u *UpgradeService) handleRollback(originalDir string, errStep int, svcInfo serviceInfo) {
 	_ = settingRepo.Update("SystemStatus", "Free")
-	dbPath := path.Join(global.CONF.Base.InstallDir, "1panel")
+	dbPath := path.Join(global.CONF.Base.InstallDir, "nyala")
 	if _, err := os.Stat(path.Join(originalDir, "db")); err == nil {
 		if err := os.Chmod(path.Join(originalDir, "db"), 0700); err != nil {
 			global.LOG.Errorf("set rollback db dir permissions failed, err: %v", err)
 		} else if err := files.CopyItem(true, true, path.Join(originalDir, "db"), dbPath); err != nil {
-			global.LOG.Errorf("rollback 1panel db failed, err: %v", err)
+			global.LOG.Errorf("rollback nyala db failed, err: %v", err)
 		}
 	}
-	if err := files.CopyFileWithRename(path.Join(originalDir, "1panel-core"), "/usr/local/bin/1panel-core"); err != nil {
-		global.LOG.Errorf("rollback 1panel-core failed, err: %v", err)
+	if err := files.CopyFileWithRename(path.Join(originalDir, "nyala-core"), "/usr/local/bin/nyala-core"); err != nil {
+		global.LOG.Errorf("rollback nyala-core failed, err: %v", err)
 	}
-	if err := files.CopyFileWithRename(path.Join(originalDir, "1panel-agent"), "/usr/local/bin/1panel-agent"); err != nil {
-		global.LOG.Errorf("rollback 1panel-agent failed, err: %v", err)
+	if err := files.CopyFileWithRename(path.Join(originalDir, "nyala-agent"), "/usr/local/bin/nyala-agent"); err != nil {
+		global.LOG.Errorf("rollback nyala-agent failed, err: %v", err)
 	}
 	if errStep == 1 {
 		return
 	}
-	if err := files.CopyFileWithRename(path.Join(originalDir, "1pctl"), "/usr/local/bin/1pctl"); err != nil {
-		global.LOG.Errorf("rollback 1pctl failed, err: %v", err)
+	if err := files.CopyFileWithRename(path.Join(originalDir, "nyalactl"), "/usr/local/bin/nyalactl"); err != nil {
+		global.LOG.Errorf("rollback nyalactl failed, err: %v", err)
 	}
 	if errStep == 2 {
 		return
@@ -528,7 +528,7 @@ func (u *UpgradeService) handleRollback(originalDir string, errStep int, svcInfo
 	if err := files.CopyItem(true, true, path.Join(originalDir, "lang"), "/usr/local/bin"); err != nil {
 		global.LOG.Errorf("rollback language files failed, err: %v", err)
 	}
-	if err := files.CopyFileWithRename(path.Join(originalDir, "GeoIP.mmdb"), path.Join(global.CONF.Base.InstallDir, "1panel/geo/GeoIP.mmdb")); err != nil {
+	if err := files.CopyFileWithRename(path.Join(originalDir, "GeoIP.mmdb"), path.Join(global.CONF.Base.InstallDir, "nyala/geo/GeoIP.mmdb")); err != nil {
 		global.LOG.Errorf("rollback GeoIP database failed, err: %v", err)
 	}
 }

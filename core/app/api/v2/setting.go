@@ -337,7 +337,7 @@ func (b *BaseApi) LoadFromCert(c *gin.Context) {
 // @Security Timestamp
 // @Router /core/settings/ssl/download [post]
 func (b *BaseApi) DownloadSSL(c *gin.Context) {
-	pathItem := path.Join(global.CONF.Base.InstallDir, "1panel/secret/server.crt")
+	pathItem := path.Join(global.CONF.Base.InstallDir, "nyala/secret/server.crt")
 	if _, err := os.Stat(pathItem); err != nil {
 		helper.InternalServer(c, err)
 		return

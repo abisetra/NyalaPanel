@@ -19,7 +19,7 @@ import (
 
 // @securityDefinitions.apikey ApiKeyAuth
 // @description Signed API Key authentication. Send the signature, never the plaintext API Key, in 1Panel-Token.
-// @description Supported formats: hex(HMAC-SHA256(API-Key, '1panel:' + UnixTimestamp)) or md5('1panel' + API-Key + UnixTimestamp).
+// @description Supported formats: hex(HMAC-SHA256(API-Key, 'nyala:' + UnixTimestamp)) or md5('nyala' + API-Key + UnixTimestamp).
 // @description Send the matching Unix timestamp in 1Panel-Timestamp. Optionally set 1Panel-Signature-Version to hmac-sha256, v1 or md5; omission accepts either algorithm.
 // @description Independent keys may include their ID in 1Panel-Key-ID to select the credential; omit that header for a legacy key.
 // @description ```

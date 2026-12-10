@@ -28,11 +28,11 @@ import (
 )
 
 const (
-	rollbackPath         = "1panel/tmp"
-	communityRestorePath = "1panel/tmp/community-restore"
-	upgradePath          = "1panel/tmp/upgrade"
-	uploadPath           = "1panel/uploads"
-	downloadPath         = "1panel/download"
+	rollbackPath         = "nyala/tmp"
+	communityRestorePath = "nyala/tmp/community-restore"
+	upgradePath          = "nyala/tmp/upgrade"
+	uploadPath           = "nyala/uploads"
+	downloadPath         = "nyala/download"
 )
 
 func (u *DeviceService) Scan() dto.CleanData {
@@ -103,7 +103,7 @@ func (u *DeviceService) Clean(req []dto.Clean) {
 			dropFileOrDir(path.Join(global.Dir.BaseDir, upgradePath, item.Name))
 
 		case "agent":
-			dropFileOrDir(path.Join(global.Dir.BaseDir, "1panel/agent/package", item.Name))
+			dropFileOrDir(path.Join(global.Dir.BaseDir, "nyala/agent/package", item.Name))
 
 		case "tmp_backup":
 			dropFileOrDir(path.Join(global.Dir.LocalBackupDir, "tmp"))
@@ -300,7 +300,7 @@ func loadUpgradeTree(fileOp fileUtils.FileOp) dto.CleanTree {
 }
 
 func loadAgentPackage(fileOp fileUtils.FileOp) dto.CleanTree {
-	pathItem := path.Join(global.Dir.BaseDir, "1panel/agent/package")
+	pathItem := path.Join(global.Dir.BaseDir, "nyala/agent/package")
 	itemTree := dto.CleanTree{
 		ID:          uuid.NewString(),
 		Label:       "agent_packages",
@@ -327,7 +327,7 @@ func loadAgentPackage(fileOp fileUtils.FileOp) dto.CleanTree {
 		} else {
 			itemSize, _ := file.Info()
 			itemName := file.Name()
-			isCurrentVersion := strings.HasPrefix(itemName, fmt.Sprintf("1panel-agent_%s_", global.CONF.Base.Version))
+			isCurrentVersion := strings.HasPrefix(itemName, fmt.Sprintf("nyala-agent_%s_", global.CONF.Base.Version))
 			if isCurrentVersion {
 				continue
 			}
@@ -1085,13 +1085,13 @@ func dropTaskLog(logDir string) {
 	case "Clam":
 		_ = global.DB.Model(&model.ClamRecord{}).Where("task_id != ?", "").Select("task_id").Find(&usedTasks).Error
 	case "Tamper":
-		xpackDB, err := common.LoadDBConnByPathWithErr(path.Join(global.CONF.Base.InstallDir, "1panel/db/xpack.db"), "xpack.db")
+		xpackDB, err := common.LoadDBConnByPathWithErr(path.Join(global.CONF.Base.InstallDir, "nyala/db/xpack.db"), "xpack.db")
 		if err == nil {
 			_ = xpackDB.Table("tampers").Where("task_id != ?", "").Select("task_id").Find(&usedTasks).Error
 		}
 		defer common.CloseDB(xpackDB)
 	case "System":
-		xpackDB, err := common.LoadDBConnByPathWithErr(path.Join(global.CONF.Base.InstallDir, "1panel/db/xpack.db"), "xpack.db")
+		xpackDB, err := common.LoadDBConnByPathWithErr(path.Join(global.CONF.Base.InstallDir, "nyala/db/xpack.db"), "xpack.db")
 		if err == nil {
 			_ = xpackDB.Model("nodes").Where("task_id != ?", "").Select("task_id").Find(&usedTasks).Error
 		}

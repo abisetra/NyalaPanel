@@ -145,7 +145,7 @@ func captureRuntimeProfile(req dto.RuntimeProfileCreate) (result RuntimeProfileR
 	}
 
 	name := fmt.Sprintf("core-%s-%s-%ds.pb.gz", req.Type, newRuntimeEventID(), duration)
-	file, err := os.CreateTemp("", "1panel-core-runtime-profile-*.tmp")
+	file, err := os.CreateTemp("", "nyala-core-runtime-profile-*.tmp")
 	if err != nil {
 		return result, err
 	}

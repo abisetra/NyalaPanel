@@ -88,8 +88,8 @@ func handleUserInfo(tags string, settingRepo repo.ISettingRepo) {
 		}
 	}
 
-	_ = ctl_conf.RemoveValueFromFile("/usr/local/bin/1pctl", "CHANGE_USER_INFO", global.CONF.Base.ChangeUserInfo)
-	_ = ctl_conf.UpdateInFile("/usr/local/bin/1pctl", "ORIGINAL_PASSWORD", "**********")
+	_ = ctl_conf.RemoveValueFromFile("/usr/local/bin/nyalactl", "CHANGE_USER_INFO", global.CONF.Base.ChangeUserInfo)
+	_ = ctl_conf.UpdateInFile("/usr/local/bin/nyalactl", "ORIGINAL_PASSWORD", "**********")
 }
 
 func generateKey() {

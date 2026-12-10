@@ -308,7 +308,7 @@ func (s *Server) EnableStopPage() bool {
 	s.DisableStopPage()
 	// Includes resolve inside OpenResty. Give each activation its own exact
 	// location instead of claiming a fixed URI from the site's namespace.
-	uri := "/.1panel-stop/" + rand.Text() + "/index.html"
+	uri := "/.nyala-stop/" + rand.Text() + "/index.html"
 	var rewrite IDirective = &Directive{
 		Name: "rewrite", Comment: stopPageComment,
 		Parameters: []string{stopPagePattern, uri, "last"},

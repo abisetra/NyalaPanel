@@ -13,8 +13,8 @@ import (
 )
 
 const (
-	ClusterRestoreWorkDir      = ".1panel-restore-active"
-	ClusterUpgradeRecoveryFile = ".1panel-upgrade-recovery"
+	ClusterRestoreWorkDir      = ".nyala-restore-active"
+	ClusterUpgradeRecoveryFile = ".nyala-upgrade-recovery"
 )
 
 func GuardClusterRestore(install model.AppInstall) error {

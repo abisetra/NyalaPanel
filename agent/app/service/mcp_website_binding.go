@@ -37,7 +37,7 @@ import (
 )
 
 const (
-	mcpWebsitePrivateDir = ".1panel-mcp"
+	mcpWebsitePrivateDir = ".nyala-mcp"
 	mcpWebsiteProxyName  = "proxy.conf"
 	mcpWebsiteOwnerName  = "binding.json"
 )

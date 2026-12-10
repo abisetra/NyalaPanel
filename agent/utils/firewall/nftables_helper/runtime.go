@@ -88,7 +88,7 @@ func RunScriptContext(ctx context.Context, script string) error {
 }
 
 func runScriptFile(script string, run func(string) error) error {
-	file, err := os.CreateTemp("", "1panel-nft-*.nft")
+	file, err := os.CreateTemp("", "nyala-nft-*.nft")
 	if err != nil {
 		return err
 	}

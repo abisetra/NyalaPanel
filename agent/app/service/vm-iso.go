@@ -150,7 +150,7 @@ func (v *VMService) DeleteIso(req dto.VMIsoDelete) error {
 		}
 	}
 	if isoItem.TempFileType == "upload" && validTempFileID(isoItem.TempFileID) {
-		tmpPath := filepath.Join(global.CONF.Base.InstallDir, "1panel", "tmp", "upload", isoItem.TempFileID)
+		tmpPath := filepath.Join(global.CONF.Base.InstallDir, "nyala", "tmp", "upload", isoItem.TempFileID)
 		if err := os.RemoveAll(tmpPath); err != nil {
 			return err
 		}

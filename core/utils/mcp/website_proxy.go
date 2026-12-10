@@ -20,6 +20,6 @@ func WebsiteProxyKey(masterKey, bindingID string) (string, error) {
 		return "", errors.New("MCP website proxy identity is unavailable")
 	}
 	mac := hmac.New(sha256.New, []byte(masterKey))
-	mac.Write([]byte("1panel-mcp-website:v1:" + bindingID))
+	mac.Write([]byte("nyala-mcp-website:v1:" + bindingID))
 	return hex.EncodeToString(mac.Sum(nil)), nil
 }

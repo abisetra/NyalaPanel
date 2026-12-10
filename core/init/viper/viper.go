@@ -30,10 +30,10 @@ func Init() {
 	if config.Base.Mode != "" {
 		mode = config.Base.Mode
 	}
-	_, err := os.Stat("/opt/1panel/conf/app.yaml")
+	_, err := os.Stat("/opt/nyala/conf/app.yaml")
 	if mode == "dev" && err == nil {
 		v.SetConfigName("app")
-		v.AddConfigPath(path.Join("/opt/1panel/conf"))
+		v.AddConfigPath(path.Join("/opt/nyala/conf"))
 		if err := v.ReadInConfig(); err != nil {
 			panic(fmt.Errorf("fatal error config file: %s", err))
 		}
@@ -61,7 +61,7 @@ func Init() {
 	if err := v.Unmarshal(&serverConfig); err != nil {
 		panic(err)
 	}
-	_, err = os.Stat("/opt/1panel/conf/app.yaml")
+	_, err = os.Stat("/opt/nyala/conf/app.yaml")
 	if mode == "dev" && err == nil {
 		if serverConfig.Base.InstallDir != "" {
 			baseDir = serverConfig.Base.InstallDir

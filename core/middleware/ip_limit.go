@@ -119,7 +119,7 @@ func isLocalSyncRequest(reqPath, clientIP, token string) bool {
 		if token == "" {
 			return false
 		}
-		data, err := os.ReadFile(path.Join(global.CONF.Base.InstallDir, "1panel/tmp/.secret"))
+		data, err := os.ReadFile(path.Join(global.CONF.Base.InstallDir, "nyala/tmp/.secret"))
 		if err != nil {
 			return false
 		}

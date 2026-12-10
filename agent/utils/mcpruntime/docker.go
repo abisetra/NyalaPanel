@@ -30,16 +30,16 @@ import (
 )
 
 const (
-	ImageRepository = "1panel/mcp-server"
-	ContainerName   = "1panel-mcp"
-	previousName    = "1panel-mcp-previous"
-	SocketDirectory = "/etc/1panel/mcp-runtime"
+	ImageRepository = "nyala/mcp-server"
+	ContainerName   = "nyala-mcp"
+	previousName    = "nyala-mcp-previous"
+	SocketDirectory = "/etc/nyala/mcp-runtime"
 	CoreSocket      = SocketDirectory + "/core.sock"
-	adapterBinary   = "/usr/local/bin/mcp-1panel"
-	ownerLabel      = "io.1panel.mcp.managed"
-	imageLabel      = "io.1panel.mcp.image"
-	portLabel       = "io.1panel.mcp.port"
-	versionLabel    = "io.1panel.mcp.version"
+	adapterBinary   = "/usr/local/bin/mcp-nyala"
+	ownerLabel      = "io.nyala.mcp.managed"
+	imageLabel      = "io.nyala.mcp.image"
+	portLabel       = "io.nyala.mcp.port"
+	versionLabel    = "io.nyala.mcp.version"
 	maxCatalogBytes = 2 << 20
 	maxLogBytes     = 64 << 10
 	contractVersion = 5

@@ -370,7 +370,7 @@ func compileNftPolicy(policy Policy) [][]string {
 		base = append(base, "ct", "original", addressKeyword, "daddr", policy.HostIP)
 	}
 	base = append(base, "ct", "original", "proto-dst", strconv.Itoa(int(policy.HostPort)))
-	marker := "1panel-docker:" + policy.UUID
+	marker := "nyala-docker:" + policy.UUID
 	comment := strconv.Quote(marker)
 	if policy.Mode == ModeAll || policy.Mode == ModeAcceptAll {
 		target := "drop"

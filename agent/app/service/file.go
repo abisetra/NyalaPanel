@@ -94,7 +94,7 @@ type IFileService interface {
 }
 
 const (
-	fileRemarkXattr         = "user.1panel.remark"
+	fileRemarkXattr         = "user.nyala.remark"
 	fileRemarkEncodedMaxLen = 256
 )
 

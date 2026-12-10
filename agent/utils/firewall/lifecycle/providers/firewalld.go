@@ -93,7 +93,7 @@ func (f *Firewalld) Reset() error {
 }
 
 func (f *Firewalld) ResetBeforeStop() error {
-	backupDir := fmt.Sprintf("%s.1panel-backup-%d", firewalldConfigDir, time.Now().UnixNano())
+	backupDir := fmt.Sprintf("%s.nyala-backup-%d", firewalldConfigDir, time.Now().UnixNano())
 	rollback, err := replaceFirewalldConfig(
 		firewalldConfigDir,
 		backupDir,

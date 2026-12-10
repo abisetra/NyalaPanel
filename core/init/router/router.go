@@ -79,7 +79,7 @@ func Routers() *gin.Engine {
 	Router.Use(middleware.WhiteAllow(middleware.MCPSourcePolicy()))
 	Router.Use(middleware.BindDomain(middleware.MCPDomainPolicy))
 
-	swaggerRouter := Router.Group("1panel")
+	swaggerRouter := Router.Group("nyala")
 	docs.SwaggerInfo.BasePath = "/api/v2"
 	swaggerRouter.Use(middleware.SessionAuth()).GET("/swagger/*any", swagger.SwaggerHandler())
 
@@ -121,7 +121,7 @@ func Routers() *gin.Engine {
 }
 
 func RegisterImages(rootRouter *gin.RouterGroup) {
-	staticDir := filepath.Join(global.CONF.Base.InstallDir, "1panel/uploads/theme")
+	staticDir := filepath.Join(global.CONF.Base.InstallDir, "nyala/uploads/theme")
 	rootRouter.GET("/api/v2/images/*filename", func(c *gin.Context) {
 		fileName := filepath.Base(c.Param("filename"))
 		filePath := filepath.Join(staticDir, fileName)

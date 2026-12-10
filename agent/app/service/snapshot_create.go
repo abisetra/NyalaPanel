@@ -38,7 +38,7 @@ func (u *SnapshotService) SnapshotCreate(parentTask *task.Task, req dto.Snapshot
 		scope = "agent"
 	}
 	if jobID == 0 {
-		req.Name = fmt.Sprintf("1panel-%s-%s-linux-%s-%s", scope, versionItem.Value, loadOs(), time.Now().Format(constant.DateTimeSlimLayout))
+		req.Name = fmt.Sprintf("nyala-%s-%s-linux-%s-%s", scope, versionItem.Value, loadOs(), time.Now().Format(constant.DateTimeSlimLayout))
 	}
 	appItem, _ := json.Marshal(req.AppData)
 	panelItem, _ := json.Marshal(req.PanelData)
@@ -324,33 +324,33 @@ func snapBaseData(snap snapHelper, targetDir string, withDockerConf bool) error 
 	snap.Task.LogStart(i18n.GetMsgByKey("SnapBaseInfo"))
 
 	if global.IsMaster {
-		err := snap.FileOp.CopyFile("/usr/local/bin/1panel-core", targetDir)
-		snap.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1panel-core"), err)
+		err := snap.FileOp.CopyFile("/usr/local/bin/nyala-core", targetDir)
+		snap.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyala-core"), err)
 		if err != nil {
 			return err
 		}
-		err = snap.FileOp.CopyFile("/usr/local/bin/1pctl", targetDir)
-		snap.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1pctl"), err)
+		err = snap.FileOp.CopyFile("/usr/local/bin/nyalactl", targetDir)
+		snap.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyalactl"), err)
 		if err != nil {
 			return err
 		}
 	}
 
-	err := snap.FileOp.CopyFile("/usr/local/bin/1panel-agent", targetDir)
-	snap.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/1panel-agent"), err)
+	err := snap.FileOp.CopyFile("/usr/local/bin/nyala-agent", targetDir)
+	snap.Task.LogWithStatus(i18n.GetWithName("SnapCopy", "/usr/local/bin/nyala-agent"), err)
 	if err != nil {
 		return err
 	}
 
 	if global.IsMaster {
-		svcCorePath, _ := controller.GetServicePath("1panel-core")
+		svcCorePath, _ := controller.GetServicePath("nyala-core")
 		err = snap.FileOp.CopyFile(svcCorePath, targetDir)
 		snap.Task.LogWithStatus(i18n.GetWithName("SnapCopy", svcCorePath), err)
 		if err != nil {
 			return err
 		}
 	}
-	svcAgentName, _ := controller.GetServicePath("1panel-agent")
+	svcAgentName, _ := controller.GetServicePath("nyala-agent")
 	err = snap.FileOp.CopyFile(svcAgentName, targetDir)
 	snap.Task.LogWithStatus(i18n.GetWithName("SnapCopy", svcAgentName), err)
 	if err != nil {
@@ -559,7 +559,7 @@ func loadPanelExcludes(req []dto.DataTree) []string {
 	for _, item := range req {
 		if len(item.Children) == 0 {
 			if !item.IsCheck {
-				itemDir, _ := filepath.Rel(path.Join(global.Dir.BaseDir, "1panel"), item.Path)
+				itemDir, _ := filepath.Rel(path.Join(global.Dir.BaseDir, "nyala"), item.Path)
 				excludes = append(excludes, itemDir)
 			}
 		} else {

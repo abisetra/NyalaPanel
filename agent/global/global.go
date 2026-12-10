@@ -2,6 +2,8 @@ package global
 
 import (
 	"context"
+	"os"
+	"strings"
 	"sync"
 
 	badger_db "github.com/1Panel-dev/1Panel/agent/init/cache/db"
@@ -65,23 +67,31 @@ func RemoveTaskCancel(taskID string) {
 	delete(TaskCtxMap, taskID)
 }
 
+// envOr: URL resource dapat dialihkan via environment ke mirror sendiri (FR-UPD-01).
+func envOr(key, fallback string) string {
+	if v := strings.TrimSpace(os.Getenv(key)); v != "" {
+		return v
+	}
+	return fallback
+}
+
 func RepoURL() string {
 	if CONF.Base.IsEnterprise {
-		return "https://resource.fit2cloud.com/1panel/package/enterprise"
+		return envOr("NYALA_REPO_URL", "https://resource.fit2cloud.com/nyala/package/enterprise")
 	}
 	if CONF.Base.Edition != "intl" {
-		return "https://resource.fit2cloud.com/1panel/package/v2"
+		return envOr("NYALA_REPO_URL", "https://resource.fit2cloud.com/nyala/package/v2")
 	}
-	return "https://resource.1panel.pro/v2"
+	return envOr("NYALA_REPO_URL", "https://resource.1panel.pro/v2")
 }
 func ResourceURL() string {
 	if CONF.Base.IsEnterprise {
-		return "https://resource.fit2cloud.com/1panel/resource/v2"
+		return envOr("NYALA_RESOURCE_URL", "https://resource.fit2cloud.com/nyala/resource/v2")
 	}
 	if CONF.Base.Edition != "intl" {
-		return "https://resource.fit2cloud.com/1panel/resource/v2"
+		return envOr("NYALA_RESOURCE_URL", "https://resource.fit2cloud.com/nyala/resource/v2")
 	}
-	return "https://resource.1panel.pro/v2/resource"
+	return envOr("NYALA_RESOURCE_URL", "https://resource.1panel.pro/v2/resource")
 }
 
 const (
